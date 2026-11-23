@@ -32,7 +32,8 @@ internal class VitalsActivityListenerTest {
 
     private val fakeStrategy = object : FrameMetricsStrategy {
         override fun vsyncNanos(frameMetrics: FrameMetrics): Long = 0L
-        override fun jankNanos(frameMetrics: FrameMetrics): Long = 0L
+        override fun frameStartNanos(frameMetrics: FrameMetrics): Long = 0L
+        override fun jankBudgetNanos(frameMetrics: FrameMetrics): Long = Long.MAX_VALUE
         override fun frameIntervalNanos(frameMetrics: FrameMetrics): Long = 0L
     }
 
@@ -51,6 +52,7 @@ internal class VitalsActivityListenerTest {
             frameMetricsStrategy = fakeStrategy,
             eventBus = args.eventBus,
             errorHandler = args.errorHandler,
+            versionChecker = args.versionChecker,
         )
         listener.subscribe()
     }
