@@ -1,6 +1,6 @@
 [versions]
 
-agp = "9.5.2"
+agp = "9.5.3"
 junit = "4.13.2"
 dokka = "2.3.0"
 kotlinGradlePlugin = "2.4.21"
@@ -11,7 +11,7 @@ openTelemetryCore = "1.68.0"
 # which breaks our minimum supported Kotlin (2.0.21). See .github/dependabot.yml.
 lifecycle = "2.8.7"
 annotation = "1.11.0"
-otelKotlin = "0.10.0"
+otelKotlin = "0.11.0"
 # Pinned to 1.10.x: 1.11.0+ requires kotlin-stdlib 2.2.20, which breaks our minimum supported Kotlin (2.0.21).
 kotlinxCoroutines = "1.10.2"
 kotlinxSerialization = "1.8.1"
@@ -19,7 +19,7 @@ kotlinxSerialization = "1.8.1"
 # which can't read 2.1 module metadata
 kotlinxSerializationGradlePlugin = "1.7.3"
 protobuf = "4.36.2"
-wire = "7.2.0"
+wire = "7.2.2"
 # Keep in step with the okio version wire-runtime brings
 okio = "3.18.2"
 profileinstaller = "1.4.1"
@@ -104,6 +104,7 @@ androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "andro
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxRunner" }
 androidx-test-orchestrator = { module = "androidx.test:orchestrator", version.ref = "androidxOrchestrator" }
 mockwebserver = { module = "com.squareup.okhttp3:mockwebserver"}
+okhttp-tls = { module = "com.squareup.okhttp3:okhttp-tls" }
 detekt-formatting = { module = "io.gitlab.arturbosch.detekt:detekt-formatting", version.ref = "detekt" }
 appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
@@ -126,7 +127,6 @@ kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 kotlinx-serialization-json-okio = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json-okio", version.ref = "kotlinxSerialization" }
 kotlinx-serialization-json-gradle-plugin = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationGradlePlugin" }
-opentelemetry-kotlin = { module = "io.opentelemetry.kotlin:core", version.ref = "otelKotlin" }
 opentelemetry-kotlin-api = { module = "io.opentelemetry.kotlin:api", version.ref = "otelKotlin" }
 opentelemetry-kotlin-api-ext = { module = "io.opentelemetry.kotlin:api-ext", version.ref = "otelKotlin" }
 opentelemetry-kotlin-sdk-api = { module = "io.opentelemetry.kotlin:sdk-api", version.ref = "otelKotlin" }

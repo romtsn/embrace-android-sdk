@@ -22,7 +22,8 @@ internal class ThreadBlockageServiceImpl(
     private val blockedThreadDetector: BlockedThreadDetector,
     private val watchdogWorker: BackgroundWorker,
     private val stacktraceSampler: ThreadBlockageSampler,
-    private val random: Random = Random.Default,
+    random: Random = Random.Default,
+    private val spanCache: ThreadBlockageSpanCache = ThreadBlockageSpanCache(args.clock, random),
 ) : ThreadBlockageService {
 
     private val clock = args.clock
@@ -59,6 +60,7 @@ internal class ThreadBlockageServiceImpl(
 
     override fun onPostSessionChange() {
         stacktraceSampler.onPostSessionChange()
+        spanCache.clear()
     }
 
     /**
@@ -80,25 +82,28 @@ internal class ThreadBlockageServiceImpl(
         blockedThreadDetector.stop()
     }
 
+    /**
+     * Maps the sampler's intervals into the span cache as soon as one completes. This runs on the watchdog
+     * thread, so [record] at session-part end (often on the main thread) only has to map an in-progress interval.
+     */
+    fun onIntervalCompleted() {
+        spanCache.map(stacktraceSampler.getThreadBlockageIntervals())
+    }
+
     override fun snapshotSpans(): List<Span> = EmbTrace.trace("anr-snapshot") {
-        stacktraceSampler.getThreadBlockageIntervals().map { interval ->
-            mapIntervalToSpan(interval, clock, random)
-        }
+        spanCache.map(stacktraceSampler.getThreadBlockageIntervals())
     }
 
     override fun record() = EmbTrace.trace("anr-record") {
-        stacktraceSampler.getThreadBlockageIntervals().forEach { interval ->
-            val attributes = mapIntervalToSpanAttributes(interval).toEmbracePayload()
-            val events = interval.samples?.map {
-                mapSampleToSpanEvent(it).toArchSpanEvent()
-            } ?: emptyList()
+        val intervals = stacktraceSampler.getThreadBlockageIntervals()
+        intervals.zip(spanCache.map(intervals)).forEach { (interval, span) ->
             telemetryDestination.recordCompletedSpan(
                 name = "thread-blockage",
                 startTimeMs = interval.startTime,
                 endTimeMs = interval.endTime ?: clock.now(),
                 type = EmbType.Performance.ThreadBlockage,
-                attributes = attributes,
-                events = events,
+                attributes = span.attributes?.toEmbracePayload() ?: emptyMap(),
+                events = span.events?.map { it.toArchSpanEvent() } ?: emptyList(),
             )
         }
     }

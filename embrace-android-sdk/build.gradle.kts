@@ -58,6 +58,7 @@ dependencies {
 
     implementation(libs.opentelemetry.kotlin.api)
     implementation(libs.opentelemetry.kotlin.api.ext)
+    implementation(libs.opentelemetry.kotlin.sdk.api)
     implementation(libs.opentelemetry.kotlin.semconv)
     implementation(libs.opentelemetry.kotlin.noop)
     implementation(platform(libs.okhttp.bom))
@@ -73,6 +74,7 @@ dependencies {
     testImplementation(project(":embrace-android-otel-fakes"))
     testImplementation(project(":embrace-android-instrumentation-huc"))
     testImplementation(project(":embrace-android-instrumentation-androidx-navigation"))
+    testImplementation(project(":embrace-test-api-server"))
     testImplementation(platform(libs.okhttp.bom))
     testImplementation(libs.mockwebserver)
     testImplementation(platform(libs.opentelemetry.bom))
